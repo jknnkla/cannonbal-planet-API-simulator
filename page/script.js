@@ -33,4 +33,16 @@ class CannonBall{
 
 }
 
+function loop(){
+
+    testCannonBall.update()
+    testCannonBall.draw()
+
+    ctx.clearRect(0,0,screenWidth,screenHeight)
+
+    requestAnimationFrame(loop()) // requests next
+}
+
+requestAnimationFrame(loop()) // 1st frame
+
 let testCannonBall  = new CannonBall(screenWidth/2,screenHeight/2,6,26)
