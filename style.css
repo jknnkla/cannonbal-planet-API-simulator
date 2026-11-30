@@ -18,3 +18,8 @@ body {
     height: 100vh;
 }
 
+#modifiers {
+    position: relative;
+    z-index: 1;
+}
+
