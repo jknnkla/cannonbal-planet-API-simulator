@@ -6,3 +6,11 @@ const ctx = canvas.getContext("2d")
 
 const screenWidth = window.innerWidth
 const screenHeight = window.innerHeight
+
+class CannonBall{
+  
+  
+    constructor(x,y,v,launchTheta){}
+
+
+}
