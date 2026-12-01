@@ -10,7 +10,10 @@ const screenHeight = window.innerHeight
 canvas.width = screenWidth
 canvas.height = screenHeight
 
+//likely to change constants here
 const earthGravity = 9.81
+const dt = 1/60
+
 
 class CannonBall{
   
@@ -28,7 +31,7 @@ class CannonBall{
         this.x += this.vx
         this.y -= this.vy
 
-        this.vy -= earthGravity * 0.1 //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
+        this.vy -= earthGravity * dt //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
 
 
     }
@@ -47,6 +50,8 @@ class CannonBall{
 
 }
 let testCannonBall  = new CannonBall(screenWidth/2,screenHeight/2,6,26)
+
+//dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
     ctx.clearRect(0,0,screenWidth,screenHeight) //clear canvas
 
