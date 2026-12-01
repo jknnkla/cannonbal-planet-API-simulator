@@ -10,6 +10,8 @@ const screenHeight = window.innerHeight
 canvas.width = screenWidth
 canvas.height = screenHeight
 
+const groundLevel = screenHeight * 0.9
+
 //likely to change constants here
 const earthGravity = 9.81
 const dt = 1/60
@@ -49,6 +51,8 @@ class CannonBall{
 
 
 }
+
+
 let testCannonBall  = new CannonBall(screenWidth/2,screenHeight/2,6,26)
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
@@ -58,6 +62,10 @@ function loop(){
     testCannonBall.update() //update testCannonball position and drawing
     testCannonBall.draw()
 
+
+    //draw ground
+    ctx.fillStyle ="#f48744"
+    ctx.fillRect(0,groundLevel,screenWidth,groundLevel)
     
 
     requestAnimationFrame(loop) // requests next
