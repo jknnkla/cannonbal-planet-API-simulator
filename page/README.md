@@ -1,2 +1,2 @@
 # cannonbal-planet-API-simulator
-uses various APIs and canvas23d to simulate what itt may be like to klaunc ha cxannonball on different planets given its name
+uses various APIs and canvas2d to simulate what it may be like to launch a cannonball on different planets given its name

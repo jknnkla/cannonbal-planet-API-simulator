@@ -53,7 +53,7 @@ class CannonBall{
 }
 
 
-let testCannonBall  = new CannonBall(screenWidth/2,screenHeight/2,6,26)
+let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
