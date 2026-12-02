@@ -15,15 +15,16 @@ const launchAngleSlider = document.getElementById("launchAngleSlider")
 const heightSlider = document.getElementById("heightSlider")
 const viSlider = document.getElementById("viSlider")
 
-let vi 
+let vi = 12
 let table_height = screenHeight/9
 let table_width = 50
 
 let launch_angle = Math.PI/4
 
+//i actually learnt so much from this holy shit like using the canvas tranform and rotate features its crazy
 launchAngleSlider.addEventListener("input",(event) => {
-    launchAngle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
-    console.log(launchAngle)
+    launch_angle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
+    //console.log(launchAngle)
 })
 heightSlider.addEventListener("input",(event) => {
     table_height = event.target.value 
@@ -31,8 +32,8 @@ heightSlider.addEventListener("input",(event) => {
     //console.log(table_height)
 })
 
-launchAngleSlider.addEventListener("input",(event) => {
-    launch_angle = event.target.value 
+viSlider.addEventListener("input",(event) => {
+    vi = event.target.value 
 })
 
 
@@ -109,7 +110,7 @@ class Cannon{
         ctx.rotate(this.rot_angle)
         
         ctx.fillStyle = "#000000"
-        ctx.fillRect(0-(0.5 *40),0,40,80) // because the new origin is this.x and this.y, i dont need to repeat this.x and this.y, can just use 0,0
+        ctx.fillRect(0-(0.5 *36),0,36,60) // because the new origin is this.x and this.y, i dont need to repeat this.x and this.y, can just use 0,0
         
 
         ctx.restore()
@@ -123,6 +124,9 @@ class Cannon{
 let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
 let gameCannon = new Cannon()
 
+function fire(){
+    
+}
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
