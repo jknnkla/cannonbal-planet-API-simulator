@@ -4,21 +4,31 @@
 const canvas = document.getElementById('canvas')
 const ctx = canvas.getContext("2d")
 
+const screenWidth = window.innerWidth
+const screenHeight = window.innerHeight
 
+canvas.width = screenWidth
+canvas.height = screenHeight
+
+//html connections
 const launchAngleSlider = document.getElementById("launchAngleSlider")
 const heightSlider = document.getElementById("heightSlider")
 const viSlider = document.getElementById("viSlider")
 
 let vi 
-let table_height
-let launch_angle
+let table_height = screenHeight/9
+let table_width = 50
+
+let launch_angle = Math.PI/4
 
 launchAngleSlider.addEventListener("input",(event) => {
     launchAngle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
-
+    console.log(launchAngle)
 })
 heightSlider.addEventListener("input",(event) => {
     table_height = event.target.value 
+
+    //console.log(table_height)
 })
 
 launchAngleSlider.addEventListener("input",(event) => {
@@ -27,20 +37,13 @@ launchAngleSlider.addEventListener("input",(event) => {
 
 
 
-const screenWidth = window.innerWidth
-const screenHeight = window.innerHeight
 
-canvas.width = screenWidth
-canvas.height = screenHeight
 
 const groundLevel = screenHeight * 0.9
 
 //likely to change constants here
 const earthGravity = 9.81
 const dt = 1/60
-
-//HTML SLIDER CONNECTIONS
-
 
 
 class CannonBall{
@@ -79,8 +82,47 @@ class CannonBall{
 }
 
 
+// the cannon obj will be based on a circle and a rectangle (with the middle of its top ancxhored to the circle center)
+
+class Cannon{
+    constructor(){ // xy coords are a reference for the circle center
+        this.x = table_width/2
+        this.radius = 25
+        this.y = groundLevel-table_height-this.radius
+        this.rot_angle = launch_angle
+        
+    }
+
+    update(){
+        this.y = groundLevel-table_height-this.radius
+        this.rot_angle = launch_angle
+    }
+
+    draw(){
+        ctx.beginPath()
+        ctx.fillStyle = "#000000"
+        ctx.arc(this.x,this.y,this.radius,0,Math.PI * 2)
+        ctx.fill()
+
+        ctx.save()
+        ctx.translate(this.x,this.y)
+        ctx.rotate(this.rot_angle)
+        
+        ctx.fillStyle = "#000000"
+        ctx.fillRect(0-(0.5 *40),0,40,80) // because the new origin is this.x and this.y, i dont need to repeat this.x and this.y, can just use 0,0
+        
+
+        ctx.restore()
+
+
+    }
+
+}
+
 
 let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
+let gameCannon = new Cannon()
+
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
@@ -89,17 +131,18 @@ function loop(){
 
     testCannonBall.update() //update testCannonball position and drawing
     testCannonBall.draw()
-
-
-    //draw stand
-    ctx.fillStyle = "#f4bf44"
-    ctx.rect(screenWidth/9,groundLevel-50,50,50)
     
+    gameCannon.update()
+    gameCannon.draw()
 
     //draw ground
     ctx.fillStyle ="#629954"
     ctx.fillRect(0,groundLevel,screenWidth,groundLevel)
     
+    //draw table
+    ctx.fillStyle = "#f4bf44"
+    ctx.fillRect(0,groundLevel-table_height,table_width,table_height)
+
 
     requestAnimationFrame(loop) // requests next
 }
