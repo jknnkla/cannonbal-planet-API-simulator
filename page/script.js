@@ -4,6 +4,29 @@
 const canvas = document.getElementById('canvas')
 const ctx = canvas.getContext("2d")
 
+
+const launchAngleSlider = document.getElementById("launchAngleSlider")
+const heightSlider = document.getElementById("heightSlider")
+const viSlider = document.getElementById("viSlider")
+
+let vi 
+let table_height
+let launch_angle
+
+launchAngleSlider.addEventListener("input",(event) => {
+    launchAngle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
+
+})
+heightSlider.addEventListener("input",(event) => {
+    table_height = event.target.value 
+})
+
+launchAngleSlider.addEventListener("input",(event) => {
+    launch_angle = event.target.value 
+})
+
+
+
 const screenWidth = window.innerWidth
 const screenHeight = window.innerHeight
 
@@ -15,6 +38,9 @@ const groundLevel = screenHeight * 0.9
 //likely to change constants here
 const earthGravity = 9.81
 const dt = 1/60
+
+//HTML SLIDER CONNECTIONS
+
 
 
 class CannonBall{
@@ -53,18 +79,25 @@ class CannonBall{
 }
 
 
+
 let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
+
     ctx.clearRect(0,0,screenWidth,screenHeight) //clear canvas
 
     testCannonBall.update() //update testCannonball position and drawing
     testCannonBall.draw()
 
 
+    //draw stand
+    ctx.fillStyle = "#f4bf44"
+    ctx.rect(screenWidth/9,groundLevel-50,50,50)
+    
+
     //draw ground
-    ctx.fillStyle ="#f48744"
+    ctx.fillStyle ="#629954"
     ctx.fillRect(0,groundLevel,screenWidth,groundLevel)
     
 
