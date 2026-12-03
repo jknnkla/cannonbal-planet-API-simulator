@@ -1,6 +1,11 @@
 // will use this API to get planet data https://api-ninjas.com/api/planets
 /** @type {HTMLCanvasElement} */
-//ntoe to self assume any js function or math function uses radians 
+//ntoe to self assume any js function or math function uses radians \
+// finding the grav acceleration for a given planet is g = (M(planet)*G)/r^2
+
+//TO DO: learn how to keep api keys a secret...
+
+//notes end here
 const canvas = document.getElementById('canvas')
 const ctx = canvas.getContext("2d")
 
@@ -38,7 +43,13 @@ viSlider.addEventListener("input",(event) => {
     vi = event.target.value 
 })
 
+//async function for api seems easier to read
 
+
+async function getPlanetInfo(planetName){   
+    let baseUrl = "https://api.api-ninjas.com/v1/planets?name="
+
+}
 
 
 
