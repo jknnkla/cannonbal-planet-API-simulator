@@ -13,19 +13,19 @@
         <canvas id="canvas"></canvas>
         
         <div id="modifiers">
-            <label for="launchAngleSlider">Launch theta</label>
+            <label class="sliderLabel" for="launchAngleSlider">Launch theta</label>
             <input type="range" id="launchAngleSlider" class="slider" min="0" max="360">
 
-            <label for="heightSlider">Height (m)</label>
+            <label class="sliderLabel" for="heightSlider">Height (m)</label>
             <input type="range" id="heightSlider" class="slider" min="0" max="1000">
 
-            <label for="viSlider"> launch velocity</label>
+            <label class="sliderLabel" for="viSlider"> launch velocity</label>
             <input type="range" id="viSlider" class="slider" min="0" max="100">
 
         </div>
 
         <div id="launchButtons">
-            <button id="fireButton"> FIRE </button>
+            <button id="fireButton" onclick="fire()"> FIRE </button>
 
         </div>
         <script src="script.js"> </script>

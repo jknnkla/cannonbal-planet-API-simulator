@@ -78,7 +78,7 @@ class CannonBall{
 
         ctx.fillStyle = "black"
         ctx.beginPath()
-        ctx.arc(this.x,this.y, 5,0,Math.PI * 2) //arc uses radians
+        ctx.arc(this.x,this.y, 15,0,Math.PI * 2) //arc uses radians
         ctx.fill()
     }
 
@@ -111,7 +111,7 @@ class Cannon{
 
         ctx.save()
         ctx.translate(this.x,this.y)
-        ctx.rotate(this.rot_angle)
+        ctx.rotate(-this.rot_angle -Math.PI/2)
         
         ctx.fillStyle = "#000000"
         ctx.fillRect(0-(0.5 *36),0,36,60) // because the new origin is this.x and this.y, i dont need to repeat this.x and this.y, can just use 0,0
@@ -129,7 +129,7 @@ let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
 let gameCannon = new Cannon()
 
 function fire(){
-    new CannonBall(gameCannon.x,gameCannon.y,vi,)
+    new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
 }
 
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
