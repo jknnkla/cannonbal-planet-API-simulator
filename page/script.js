@@ -74,7 +74,10 @@ async function getPlanetInfo(planetName){
 function applyPlanetSettings(){
     let planet_data = getPlanetInfo(planetNameInput.value)
     let G = 6.67430e-11
-    let M = planet_data.
+    let M = planet_data.mass
+    let R = planet_data.radius * 69911 * 1000
+
+    gravity = (G * M)/(R^2)
 
 }
 
