@@ -1,7 +1,7 @@
 // will use this API to get planet data https://api-ninjas.com/api/planets
 /** @type {HTMLCanvasElement} */
 //ntoe to self assume any js function or math function uses radians \
-// finding the grav acceleration for a given planet is g = (M(planet)*G)/r^2
+
 
 //TO DO: add an input section for API key and planet name
 
@@ -66,16 +66,22 @@ async function getPlanetInfo(planetName){
 
     const data = await response.json()
     console.log(data)
+
+    return data;
 }
 
+// finding the grav acceleration for a given planet is g = (M(planet)*G)/r^2
 function applyPlanetSettings(){
-    getPlanetInfo(planetNameInput.value)
+    let planet_data = getPlanetInfo(planetNameInput.value)
+    let G = 6.67430e-11
+    let M = planet_data.
+
 }
 
 const groundLevel = screenHeight * 0.9
 
 //likely to change constants here
-const earthGravity = 9.81
+let gravity = 9.81
 const dt = 1/60
 
 
@@ -99,7 +105,7 @@ class CannonBall{
         this.x += this.vx
         this.y -= this.vy
 
-        this.vy -= earthGravity * dt //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
+        this.vy -= gravity * dt //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
 
 
     }
