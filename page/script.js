@@ -3,7 +3,7 @@
 //ntoe to self assume any js function or math function uses radians \
 // finding the grav acceleration for a given planet is g = (M(planet)*G)/r^2
 
-//TO DO: learn how to keep api keys a secret...
+//TO DO: add an input section for API key and planet name
 
 //notes end here
 const canvas = document.getElementById('canvas')
@@ -19,6 +19,10 @@ canvas.height = screenHeight
 const launchAngleSlider = document.getElementById("launchAngleSlider")
 const heightSlider = document.getElementById("heightSlider")
 const viSlider = document.getElementById("viSlider")
+
+const ApiInput = document.getElementById("ApiInput")
+const planetNameInput = document.getElementById("planetNameInput")
+const planetSubmitButton = document.getElementById("applyPlanetSettings")
 
 let cannon_balls = []
 
@@ -45,13 +49,28 @@ viSlider.addEventListener("input",(event) => {
 
 //async function for api seems easier to read
 
-
 async function getPlanetInfo(planetName){   
     let baseUrl = "https://api.api-ninjas.com/v1/planets?name="
+    let ApiKey = ApiInput.value
+    if (ApiKey == null || ApiKey == ""){
+        console.log("please type in an api key"); return}
 
+    const response = await fetch(URL=`${baseUrl + planetName}`,{
+        headers:{
+            'x-api-key':ApiKey
+        }}
+     )
+
+    console.log(response.status)
+    console.log(response)
+
+    const data = await response.json()
+    console.log(data)
 }
 
-
+function applyPlanetSettings(){
+    getPlanetInfo(planetNameInput.value)
+}
 
 const groundLevel = screenHeight * 0.9
 
