@@ -71,11 +71,11 @@ async function getPlanetInfo(planetName){
 }
 
 // finding the grav acceleration for a given planet is g = (M(planet)*G)/r^2
-function applyPlanetSettings(){
-    let planet_data = getPlanetInfo(planetNameInput.value)
+async function applyPlanetSettings(){
+    let planet_data = await getPlanetInfo(planetNameInput.value)
     let G = 6.67430e-11
-    let M = planet_data.mass
-    let R = planet_data.radius * 69911 * 1000
+    let M = planet_data[0].mass
+    let R = planet_data[0].radius * 69911 * 1000
 
     gravity = (G * M)/(R^2)
 
