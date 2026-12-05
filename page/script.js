@@ -32,6 +32,14 @@ let table_width = 50
 
 let launch_angle = Math.PI/4
 
+//making a camera object for future purposes
+let camera = {
+    camera_x:0,
+    camera_y:0,
+    camera_zoom:0
+}
+
+
 //i actually learnt so much from this holy shit like using the canvas tranform and rotate features its crazy
 launchAngleSlider.addEventListener("input",(event) => {
     launch_angle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
@@ -74,10 +82,10 @@ async function getPlanetInfo(planetName){
 async function applyPlanetSettings(){
     let planet_data = await getPlanetInfo(planetNameInput.value)
     let G = 6.67430e-11
-    let M = planet_data[0].mass
+    let M = planet_data[0].mass * 1.898e27 // MASS AND RADIUS ARE RETURNED IN JUPITERS
     let R = planet_data[0].radius * 69911 * 1000
 
-    gravity = (G * M)/(R^2)
+    gravity = (G * M)/(R**2)
 
 }
 
