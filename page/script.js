@@ -37,6 +37,7 @@ class Camera2D{
     constructor(){
         this.x = 0
         this.y = 0
+        this.mouseWheelValue = 500
         this.zoom = 1
         this.speed = 10
     }
@@ -48,7 +49,10 @@ class Camera2D{
 
     }
     start(){
+        this.zoom = this.mouseWheelValue/500
+
         ctx.save()
+        ctx.scale(this.zoom,this.zoom)
         ctx.translate(-this.x *this.speed,-this.y*this.speed)
         
     }
@@ -208,6 +212,12 @@ window.addEventListener("keyup", (e) => {
   keys[e.key] = false // or: delete keys[e.key];
 });
 
+window.addEventListener("wheel", (event)=> {
+    gameCamera.mouseWheelValue += event.deltaY
+    console.log(gameCamera.mouseWheelValue)
+    
+
+})
 
 function fire(){
     new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
@@ -234,13 +244,13 @@ function loop(){
 
     //draw ground
     ctx.fillStyle ="#1ec212"
-    ctx.fillRect(0,groundLevel,screenWidth,groundLevel)
+    ctx.fillRect(-50000,groundLevel,100000,groundLevel)
     
     //draw table
     ctx.fillStyle = "#f4bf44"
     ctx.fillRect(0,groundLevel-table_height,table_width,table_height)
     
-    gameCamera.end()// end of camera func
+   gameCamera.end()// end of camera func
 
     requestAnimationFrame(loop) // requests next
 }
