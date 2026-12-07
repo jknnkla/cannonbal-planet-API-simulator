@@ -52,6 +52,7 @@ class Camera2D{
         this.zoom = this.mouseWheelValue/500
 
         ctx.save()
+        ctx.translate(screenWidth/2,screenHeight/2)
         ctx.scale(this.zoom,this.zoom)
         ctx.translate(-this.x *this.speed,-this.y*this.speed)
         
@@ -158,7 +159,7 @@ class CannonBall{
 }
 
 
-// the cannon obj will be based on a circle and a rectangle (with the middle of its top ancxhored to the circle center)
+// the cannon obj will be based on a circle and a rectangle (with the middle of its top pinned to the circle center)
 
 class Cannon{
     constructor(){ // xy coords are a reference for the circle center
