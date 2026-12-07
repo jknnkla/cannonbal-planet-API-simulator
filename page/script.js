@@ -32,15 +32,33 @@ let table_width = 50
 
 let launch_angle = Math.PI/4
 
-//making a camera object for future purposes
-let camera = {
-    camera_x:0,
-    camera_y:0,
-    camera_zoom:0
+//making a camera class for future purposes
+class Camera2D{
+    constructor(){
+        this.x = 0
+        this.y = 0
+        this.zoom = 1
+        this.speed = 10
+    }
+    update(){
+        if(keys.w || keys.ArrowUp == true){ this.y -= 1}// this is for detecting keys pressed and updating camera coords
+        if(keys.a || keys.ArrowLeft == true){this.x -=1}
+        if(keys.s || keys.ArrowDown == true){this.y += 1}
+        if(keys.d || keys.ArrowRight == true){this.x += 1}
+
+    }
+    start(){
+        ctx.save()
+        ctx.translate(-this.x *this.speed,-this.y*this.speed)
+        
+    }
+    end(){
+        ctx.restore()
+    }
+
 }
 
-
-//i actually learnt so much from this holy shit like using the canvas tranform and rotate features its crazy
+//input listeners here
 launchAngleSlider.addEventListener("input",(event) => {
     launch_angle = event.target.value * (Math.PI/180) // i mulruiplt by this to get it in radians
     //console.log(launchAngle)
@@ -50,6 +68,7 @@ heightSlider.addEventListener("input",(event) => {
 
     //console.log(table_height)
 })
+
 
 viSlider.addEventListener("input",(event) => {
     vi = event.target.value 
@@ -115,9 +134,10 @@ class CannonBall{
     update(){
         this.x += this.vx
         this.y -= this.vy
+        //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
 
-        this.vy -= gravity * dt //gravity is a constant acceleration downwards, so it will decrease the y velocity over time
-
+        if (this.y < groundLevel){this.vy -= gravity * dt}
+        else{this.vx = 0; this.vy=0;}
 
     }
 
@@ -174,16 +194,34 @@ class Cannon{
 
 let testCannonBall  = new CannonBall(screenWidth/3,screenHeight/3,6,26)
 let gameCannon = new Cannon()
+let gameCamera = new Camera2D()
+
+//camera listeners here
+const keys = {} //keys down
+
+window.addEventListener("keydown", (e) => {
+  keys[e.key] = true // since keys is an object you can just add to it like this
+  console.log(keys)
+});
+
+window.addEventListener("keyup", (e) => {
+  keys[e.key] = false // or: delete keys[e.key];
+});
+
 
 function fire(){
     new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
 }
 
+
+
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
 
     ctx.clearRect(0,0,screenWidth,screenHeight) //clear canvas
-
+    // camera methods have to start before the main drawings and end after them
+    gameCamera.update()
+    gameCamera.start()
     for (let ball of cannon_balls){ // update cannonballs by looping through them.
         ball.update()
         ball.draw()
@@ -201,7 +239,8 @@ function loop(){
     //draw table
     ctx.fillStyle = "#f4bf44"
     ctx.fillRect(0,groundLevel-table_height,table_width,table_height)
-
+    
+    gameCamera.end()// end of camera func
 
     requestAnimationFrame(loop) // requests next
 }
