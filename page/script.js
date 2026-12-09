@@ -227,8 +227,6 @@ function fire(){
     new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
 }
 
-
-
 //dt = seconds per frame. 60 fps is 1/60 seconds per frame. 1/60 = 0.0166666667 seconds per frame.
 function loop(){
 
@@ -241,8 +239,6 @@ function loop(){
         ball.draw()
     }
 
-
-    
     gameCannon.update()
     gameCannon.draw()
 
