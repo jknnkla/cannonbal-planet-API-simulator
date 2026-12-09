@@ -220,6 +220,9 @@ window.addEventListener("wheel", (event)=> {
 
 })
 
+//get mouse position
+window.addEventListener("mouse",(event)=>{})
+
 function fire(){
     new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
 }
