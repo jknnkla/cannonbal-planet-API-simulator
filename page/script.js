@@ -214,7 +214,7 @@ window.addEventListener("keyup", (e) => {
 });
 
 window.addEventListener("wheel", (event)=> {
-    gameCamera.mouseWheelValue -= event.deltaY
+    gameCamera.mouseWheelValue += event.deltaY
     console.log(gameCamera.mouseWheelValue)
     
 
