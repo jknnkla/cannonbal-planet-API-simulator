@@ -23,14 +23,17 @@ const viSlider = document.getElementById("viSlider")
 const ApiInput = document.getElementById("ApiInput")
 const planetNameInput = document.getElementById("planetNameInput")
 const planetSubmitButton = document.getElementById("applyPlanetSettings")
-
+//important variables
 let cannon_balls = []
 
 let vi = 12
 let table_height = screenHeight/9
 let table_width = 50
 
+let mouse_coords = {x:0,y:0}
+
 let launch_angle = Math.PI/4
+
 
 //making a camera class for future purposes
 class Camera2D{
@@ -40,8 +43,12 @@ class Camera2D{
         this.mouseWheelValue = 500
         this.zoom = 1
         this.speed = 10
+
+        this.maxZoom = 5
+        this.minZoom = 0.5
     }
     update(){
+        const moveSpeed = this.speed / this.zoom;
         if(keys.w || keys.ArrowUp == true){ this.y -= 1}// this is for detecting keys pressed and updating camera coords
         if(keys.a || keys.ArrowLeft == true){this.x -=1}
         if(keys.s || keys.ArrowDown == true){this.y += 1}
@@ -52,11 +59,16 @@ class Camera2D{
         this.zoom = this.mouseWheelValue/500
 
         ctx.save()
-        ctx.translate(screenWidth/2,screenHeight/2)
-        ctx.scale(this.zoom,this.zoom)
+        
         ctx.translate(-this.x *this.speed,-this.y*this.speed)
         
     }
+    zoomAt(){ // unlike start, this needs to be called when the scroll changes so that the camera doesnt always move
+        
+        ctx.scale(this.zoom,this.zoom)
+
+    }
+
     end(){
         ctx.restore()
     }
@@ -216,12 +228,15 @@ window.addEventListener("keyup", (e) => {
 window.addEventListener("wheel", (event)=> {
     gameCamera.mouseWheelValue += event.deltaY
     console.log(gameCamera.mouseWheelValue)
+
+    gameCamera.zoomAt()
+    gameCamera.end()
     
 
 })
 
-//get mouse position
-window.addEventListener("mouse",(event)=>{})
+
+window.addEventListener("mousemove",(e)=> {mouse_coords.x = e.clientX; mouse_coords.y = e.clientY})
 
 function fire(){
     new CannonBall(gameCannon.x,gameCannon.y,vi,launch_angle)
@@ -234,6 +249,7 @@ function loop(){
     // camera methods have to start before the main drawings and end after them
     gameCamera.update()
     gameCamera.start()
+
     for (let ball of cannon_balls){ // update cannonballs by looping through them.
         ball.update()
         ball.draw()
