@@ -3,7 +3,11 @@
 //ntoe to self assume any js function or math function uses radians \
 
 
-//TO DO: add an input section for API key and planet name
+//TO DO: 
+//fix zoom
+//add zoom to mouse pos
+//maybe faster travel when zooming maybe
+//add specific colors
 
 //notes end here
 const canvas = document.getElementById('canvas')
